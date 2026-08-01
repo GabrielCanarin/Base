@@ -47,6 +47,21 @@ Dependências externas (gateway, mailer, relógio, storage) chegam **injetadas**
 nunca instanciadas dentro do método. O service declara a interface que precisa;
 a implementação concreta vive na borda.
 
+## Cabeçalho — obrigatório
+
+O nome de um service raramente descreve o caso de uso inteiro. Diga em uma
+frase o que ele orquestra, quais sistemas externos toca e o que acontece quando
+um passo do meio falha.
+
+```
+/**
+ * Charges an order through the payment gateway and settles it.
+ * Loads the order, validates it can be paid, charges, then persists the
+ * payment and marks the order as paid. A gateway failure leaves the order
+ * untouched and raises PaymentDeclinedError.
+ */
+```
+
 ## Pode
 
 - Orquestrar múltiplos models
@@ -88,12 +103,13 @@ Nunca chame serviço de terceiro de verdade num teste. Prefira fake a mock.
 
 ## Checklist
 
-- [ ] Teste escrito antes e visto falhando por asserção
+Além do [checklist universal](README.md#checklist-universal):
+
 - [ ] O service se justifica — não é repasse de model
+- [ ] Cabeçalho descrevendo o caso de uso e o comportamento em falha
 - [ ] Nenhuma referência a HTTP
 - [ ] Dependências externas injetadas, não instanciadas dentro
 - [ ] Erros de domínio, não de HTTP; falhas externas tratadas
 - [ ] Tempo e aleatoriedade injetados
 - [ ] Regra que é da entidade ficou no model
-- [ ] Sem comentários
 - [ ] Cobertura ≥ 80%

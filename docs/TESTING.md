@@ -84,30 +84,30 @@ da linguagem escolhida na instanciação e fica registrado em
 
 ## O que testar em cada camada
 
-### Models — teste sempre
-As invariantes e regras da entidade. É aqui que mora o valor do domínio, e é o
-teste mais barato que existe. Cubra também os casos de borda: valores nulos,
-limites, transições de estado inválidas.
+O nível de teste que cada camada exige, e onde está a lista do que **não pode
+faltar** naquela camada:
 
-### Services — teste sempre
-Os casos de uso, incluindo os caminhos de erro. Dublê nas bordas externas
-(gateway de pagamento, e-mail, fila) — nunca chame um serviço de terceiros de
-verdade numa suíte.
+| Camada | Nível | Foco | Testes obrigatórios |
+| --- | --- | --- | --- |
+| model | unit | invariantes, transições, casos de borda | [model.md](../.claude/rules/model.md) |
+| service | unit | caso de uso e **cada** caminho de erro | [service.md](../.claude/rules/service.md) |
+| view | unit | campos expostos e **campos sensíveis omitidos** | [view.md](../.claude/rules/view.md) |
+| controller + route | integration | status HTTP e efeito colateral | [controller.md](../.claude/rules/controller.md) |
+| middleware | unit + integration | barra a cadeia, não vaza detalhe | [middleware.md](../.claude/rules/middleware.md) |
+| contract | unit | forma aceita e rejeitada, igual nos dois lados | [contract.md](../.claude/rules/contract.md) |
+| component | unit | renderiza, dispara callback, estados | [component.md](../.claude/rules/component.md) |
+| page | unit, API dublada | os quatro estados da tela | [page.md](../.claude/rules/page.md) |
+| web service | unit, rede dublada | URL, corpo e mapeamento de erro | [web-service.md](../.claude/rules/web-service.md) |
 
-### Views — teste a forma
-Que campos aparecem, quais **não** aparecem (senha, token, hash), como datas e
-valores monetários são formatados, e o formato do envelope de paginação.
-Vazamento de campo sensível é o bug clássico que um teste de view pega.
+Duas regras que valem em qualquer camada:
 
-### Controllers e routes — integration
-Status HTTP corretos (200/201/400/401/403/404/422), formato do corpo, e o
-efeito colateral esperado (registro criado, atualizado, removido). Não
-re-teste aqui a regra de negócio que já foi coberta no model.
+- **Não re-teste no nível de cima** o que já foi coberto embaixo. Regra de
+  negócio coberta no model não precisa de um caso de integration só para ela.
+- **E2E só para o que dá dinheiro**: autenticação, caminho feliz principal,
+  checkout. Cada e2e é custo permanente de manutenção.
 
-### E2E — só o que dá dinheiro
-Os poucos fluxos que, se quebrarem, o produto está fora do ar: autenticação,
-o caminho feliz principal, o checkout. Cada e2e adicionado é um custo
-permanente de manutenção.
+Como escrever o arquivo de teste em si — estrutura, nomes, anti-padrões — está
+em [`../.claude/rules/test.md`](../.claude/rules/test.md).
 
 ## Cobertura mínima
 
@@ -155,14 +155,8 @@ injete-os em vez de chamá-los direto.
   documentação executável do comportamento.
 - **Rápido.** A suíte de unit deve rodar em segundos, ou deixa de ser rodada.
 
-Nomeie testes descrevendo comportamento, não implementação:
-
-```
-✅ "rejects payment when order is already cancelled"
-✅ "returns 422 when email is missing"
-❌ "test user model"
-❌ "testCase3"
-```
+Como nomear e estruturar o arquivo de teste:
+[`../.claude/rules/test.md`](../.claude/rules/test.md).
 
 ## Correção de bug: o teste vem primeiro também
 
@@ -183,12 +177,4 @@ Bug corrigido sem teste é bug que volta.
 O pipeline de CI (ver [`../infra/ci/README.md`](../infra/ci/README.md)) executa
 `lint → test → build`, nessa ordem, e falha na primeira etapa que quebrar.
 
-## Definition of Done (recorte de testes)
-
-- [ ] Teste escrito **antes** da implementação
-- [ ] Teste foi visto falhando pelo motivo certo
-- [ ] Implementação mínima para passar
-- [ ] Refatoração feita com a suíte verde
-- [ ] Suíte completa passando localmente
-- [ ] Cobertura mínima respeitada em models e services
-- [ ] Nenhum teste marcado como pulado/`skip` sem justificativa no código
+O Definition of Done completo está no [`../CLAUDE.md`](../CLAUDE.md).

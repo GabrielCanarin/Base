@@ -111,9 +111,9 @@ Imports só podem apontar para a **direita**. Consequências práticas:
   a um service.
 - Ciclos entre camadas são proibidos. Dois models que precisam um do outro
   indicam que a coordenação pertence a um service.
-
-- Uma dependência externa (ORM, SDK, cliente HTTP) não é chamada direto de
-  dentro do domínio. O domínio declara a interface; a borda implementa.
+- Uma integração externa (gateway, mailer, storage, fila) não é chamada direto
+  de dentro do domínio. O domínio declara a interface de que precisa; a borda
+  implementa e injeta.
 
 O subagente `architecture-guard` existe para revisar diffs contra estas regras.
 
@@ -123,76 +123,122 @@ As camadas acima são o teto de complexidade estrutural deste repositório, não
 um ponto de partida para mais indireção. Não crie camada, wrapper, factory ou
 interface que não tenha hoje um segundo uso concreto ou um teste que a exija.
 Um recurso simples pode ir de controller direto ao model — o service só existe
-quando há lógica cruzando models ou uma integração externa. Código óbvio e
-sem comentários (ver [`CONVENTIONS.md`](CONVENTIONS.md)) vale mais que
-abstração antecipada.
+quando há lógica cruzando models ou uma integração externa. Código óbvio vale
+mais que abstração antecipada.
 
 ## Responsabilidade de cada camada
 
-O resumo abaixo é o **porquê** de cada camada. O **como escrever** o arquivo —
-estrutura, o que nunca pode conter, testes obrigatórios e checklist — está em
-[`../.claude/rules/`](../.claude/rules/), uma regra por tipo de arquivo.
+Uma frase por camada. O **como escrever** o arquivo — estrutura, o que nunca
+pode conter, testes obrigatórios e checklist — está na regra correspondente.
 
-### `models/`
-Representa uma entidade do domínio: seus dados, suas invariantes e seu acesso
-a persistência. É o único lugar onde uma regra própria da entidade pode viver
-(ex.: "um pedido cancelado não pode ser pago"). Testado com testes unitários,
-sem subir servidor HTTP.
-
-### `views/`
-Transforma dados de domínio na representação enviada ao cliente: escolhe quais
-campos aparecem, formata datas, oculta campos sensíveis, monta envelopes de
-paginação. Uma view é uma função pura de dados → resposta. Nunca decide *se*
-algo pode ser feito, apenas *como* é mostrado.
-
-### `controllers/`
-A cola entre HTTP e domínio. Uma ação de controller faz, em ordem:
-1. extrai e valida a entrada (usando os schemas de `packages/shared`);
-2. chama um model ou service;
-3. traduz o resultado (ou o erro) em status HTTP;
-4. devolve através de uma view.
-
-Se uma ação passa de ~30 linhas, a lógica excedente pertence a um service.
-
-### `services/`
-Casos de uso que atravessam mais de um model ou tocam sistemas externos
-(e-mail, pagamento, storage, fila). Um service não sabe que existe HTTP —
-o que permite reusá-lo em um job, num CLI ou num consumidor de fila.
-
-### `routes/`
-Tabela de mapeamento: método + caminho → ação de controller, mais os
-middlewares aplicados. Nada além disso.
-
-### `middlewares/`
-Preocupações transversais: autenticação, autorização genérica, logging,
-correlação de request, tratamento de erro, CORS, rate limit. Middleware que
-começa a conhecer regra de uma entidade específica está no lugar errado.
-
-### `config/`
-Leitura e validação de variáveis de ambiente, e construção dos clientes de
-infraestrutura (conexão de banco, cliente HTTP). O resto do código consome
-config já validada — nunca lê variáveis de ambiente diretamente espalhado.
+| Camada | Responsabilidade | Regra |
+| --- | --- | --- |
+| `models/` | entidade, invariantes e persistência; não conhece HTTP | [model.md](../.claude/rules/model.md) |
+| `views/` | serializa o resultado; decide **como** aparece, nunca **se** pode | [view.md](../.claude/rules/view.md) |
+| `controllers/` | valida entrada, orquestra, traduz para HTTP; ~30 linhas | [controller.md](../.claude/rules/controller.md) |
+| `services/` | caso de uso que cruza models ou integra externo; não conhece HTTP | [service.md](../.claude/rules/service.md) |
+| `routes/` | mapeia URL → controller; zero lógica | [route.md](../.claude/rules/route.md) |
+| `middlewares/` | preocupação transversal: auth, log, erro, CORS | [middleware.md](../.claude/rules/middleware.md) |
+| `config/` | env validada e clientes de infraestrutura | [config.md](../.claude/rules/config.md) |
 
 ## Frontend (`apps/web`)
 
-```
-components/  Peças de UI reutilizáveis, sem conhecer rotas da API
-pages/       Composição de componentes por tela/rota
-services/    Único ponto que fala HTTP com a API
-styles/      Tokens, temas e estilos globais
-```
+| Pasta | Responsabilidade | Regra |
+| --- | --- | --- |
+| `components/` | peça de UI reutilizável, sem conhecer a API | [component.md](../.claude/rules/component.md) |
+| `pages/` | compõe a tela, orquestra a busca de dados, trata os 4 estados | [page.md](../.claude/rules/page.md) |
+| `services/` | **único** ponto que fala HTTP com a API | [web-service.md](../.claude/rules/web-service.md) |
+| `styles/` | tokens, temas e estilos globais | [style.md](../.claude/rules/style.md) |
 
-Regra espelhada: **apenas `services/` faz chamadas de rede**. Componentes e
-páginas recebem dados por props ou por estado — nunca constroem URLs da API.
-Os tipos de request e response vêm de `packages/shared`, o que faz uma quebra
-de contrato aparecer como erro de verificação, e não como bug em produção.
+Regra espelhada do backend: **só `services/` faz rede**. Componentes e páginas
+recebem dados por props ou estado e nunca constroem URL da API. Os tipos de
+request e response vêm de `packages/shared`, o que faz uma quebra de contrato
+aparecer como erro de verificação em vez de bug em produção.
+
+A page é a "controller" do frontend: é ela que chama o serviço e decide o que
+mostrar. Componente não busca dado.
 
 ## Contratos compartilhados (`packages/shared`)
 
-É a fonte única de verdade do formato de dados que cruza a fronteira HTTP:
-tipos/interfaces, schemas de validação e enums de domínio. Consequência
-importante: `packages/shared` **não pode importar nada** de `apps/api` nem de
-`apps/web`, e não contém acesso a banco nem chamadas de rede.
+Fonte única de verdade do formato que cruza a fronteira HTTP: tipos, schemas de
+validação e enums de domínio. Não importa nada de `apps/*`, não acessa banco e
+não faz rede. Ver [contract.md](../.claude/rules/contract.md).
+
+## Fronteiras que geram dúvida
+
+As perguntas que aparecem toda vez que alguém escreve código novo aqui.
+Respondidas de uma vez, para não virarem decisão improvisada por arquivo.
+
+### O model acessa o banco — isso não fere a Clean Architecture?
+
+Não, e a distinção é deliberada:
+
+- **Banco** é responsabilidade do próprio model. Ele é o dono da entidade e da
+  persistência dela. Não há camada de repositório neste template, porque ela só
+  se paga quando existe mais de uma fonte de dados para a mesma entidade.
+- **Integração externa** (gateway de pagamento, e-mail, storage, fila) nunca é
+  chamada de dentro do domínio. O domínio declara a interface e recebe a
+  implementação injetada.
+
+O critério é a probabilidade de troca: o banco do projeto muda uma vez na vida;
+um gateway de pagamento muda de fornecedor, precisa ser dublado em teste e
+falha em produção. Se um dia a entidade precisar de duas fontes de dados,
+introduza o repositório e **registre em ADR** — é mudança de arquitetura, não
+preferência de estilo.
+
+### Existem dois `services/` e dois `config/`. Qual é qual?
+
+| Caminho | O que é |
+| --- | --- |
+| `apps/api/src/services/` | caso de uso do backend, não conhece HTTP |
+| `apps/web/src/services/` | cliente HTTP da API, o único do frontend |
+| `apps/api/src/config/` | env validada e clientes de infraestrutura, em runtime |
+| `packages/config/` | configuração de **ferramenta**: lint, format, teste |
+
+Os nomes se repetem porque cada um é idiomático no seu contexto. Ao criar o
+arquivo, confirme a regra pelo caminho, não pelo nome.
+
+### Quem transforma erro em resposta?
+
+Uma cadeia, com um dono em cada etapa:
+
+```
+model/service lança erro de domínio   (OrderAlreadyCancelledError)
+        ▼
+controller mapeia os erros que conhece   (409, 404, 422…)
+        ▼
+middleware de erro captura o que sobrou  (500, log completo, resposta limpa)
+```
+
+Model e service **nunca** conhecem status HTTP. O controller mapeia o que
+espera. O middleware de erro é a rede de segurança: loga o erro inteiro no
+servidor e responde sem stack trace, query ou nome de tabela.
+
+### Controller pode chamar o model direto, sem service?
+
+Pode, e deve, quando não há caso de uso a orquestrar. Service que só repassa
+`findById` para o model é indireção sem ganho. Crie o service quando houver
+orquestração de dois ou mais models, transação, ou integração externa.
+
+### Validação aparece em três lugares. É duplicação?
+
+Não — são perguntas diferentes:
+
+| Onde | Pergunta | Exemplo |
+| --- | --- | --- |
+| `packages/shared` | a **forma** está certa? | e-mail tem formato de e-mail |
+| `models/` e `services/` | o **estado** permite? | e-mail já cadastrado |
+| `components/` | dá pra avisar o usuário antes de enviar? | campo obrigatório vazio |
+
+O frontend valida forma para dar feedback rápido, usando **o mesmo schema** de
+`packages/shared`. A validação que vale é sempre a do backend.
+
+### E estado global no frontend, cache, fila, job?
+
+O template não decide: nenhum deles é necessário em todo projeto, e escolher
+antes da necessidade é a abstração especulativa que a regra 5 proíbe. Quando o
+projeto precisar, a escolha vira **ADR** e o tipo de arquivo novo ganha uma
+regra em `.claude/rules/` antes de virar padrão.
 
 ## Testes e arquitetura
 

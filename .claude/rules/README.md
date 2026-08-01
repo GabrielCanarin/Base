@@ -38,19 +38,50 @@ Não é sugestão: é o padrão de escrita do repositório.
 | [test.md](test.md) | `<arquivo>.test.*` | ao lado do código testado |
 | [script.md](script.md) | `<verb>-<noun>.*` | `scripts/` |
 
-## O que vale para todos
+## Cabeçalho de arquivo
 
-Estas regras valem em qualquer arquivo e não se repetem em cada página:
+Uma a três linhas no topo do arquivo dizendo **o que ele é e para que serve**.
+É o comentário que sobrevive à refatoração, porque descreve propósito e não
+implementação — e é a primeira coisa que alguém lê ao abrir um arquivo que não
+conhece.
 
-- **Teste antes da implementação.** Sempre. Ver [test.md](test.md).
-- **Dependência aponta para dentro.** `routes → controllers → services → models`.
-  O domínio não conhece framework, HTTP, ORM nem SDK externo.
-- **Sem comentários.** O nome explica. Comentário só para um *porquê* não
-  dedutível — e, nesse caso, prefira um ADR.
-- **A solução mais simples que resolve o problema de hoje.** Sem abstração
-  especulativa, sem camada sem uso concreto.
-- **Código em inglês, documentação em português.**
-- **Nada de segredo em código.** Só `.env`, com placeholder no `.env.example`.
+```
+/**
+ * Formats and validates Brazilian company tax IDs (CNPJ).
+ * mask("11222333000181") -> "11.222.333/0001-81"
+ * Input accepts digits only; invalid check digits throw InvalidCnpjError.
+ */
+```
+
+| | Tipos |
+| --- | --- |
+| **Obrigatório** | helper, service, middleware, config, migration, script, teste e2e |
+| **Recomendado** | qualquer arquivo cujo nome não conte a história toda |
+| **Dispensável** | model, view, controller, route e component de nome óbvio |
+
+Traz: propósito em uma frase, exemplo de entrada e saída quando ajudar, e o
+comportamento em caso de erro. **Não** traz: lista de funções, autor, data ou
+changelog — isso é o git.
+
+Fora o cabeçalho e o comentário de *porquê* não dedutível, **não se escreve
+comentário** neste repositório. Política completa em
+[`../../docs/CONVENTIONS.md`](../../docs/CONVENTIONS.md).
+
+## Checklist universal
+
+Vale para **todo** arquivo. O checklist de cada regra acrescenta só o que é
+específico daquele tipo — estes itens não se repetem lá.
+
+- [ ] Teste escrito antes e visto falhando por asserção, não por configuração
+- [ ] Dependências apontam para dentro; nenhuma camada importa quem está à sua
+      esquerda em `routes → controllers → services → models`
+- [ ] Cabeçalho de arquivo onde a tabela acima exige; nenhum comentário
+      repetindo o código; nenhum código comentado
+- [ ] Solução mais simples que resolve o problema de hoje, sem abstração
+      especulativa e sem código morto
+- [ ] Nomes em inglês, no padrão de nomenclatura da camada
+- [ ] Nenhum segredo em código; variável nova com placeholder no `.env.example`
+- [ ] Lint e suíte completa passando
 
 ## Como as regras se relacionam com o resto
 

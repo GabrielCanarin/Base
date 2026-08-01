@@ -52,19 +52,18 @@ de `apps/web`, e o nome do framework dentro de `models/` e `services/`.
 
 ### 3. Responsabilidade das camadas
 
-| Camada | Deve | Não deve |
-| --- | --- | --- |
-| route | mapear URL → controller | conter lógica |
-| controller | validar entrada, orquestrar, traduzir para HTTP | regra de negócio, SQL |
-| service | caso de uso, integração externa | conhecer HTTP |
-| model | entidade, invariantes, persistência | conhecer HTTP |
-| view | serializar | decidir negócio, consultar banco |
-| config | ler e validar env | regra de negócio |
+A lista do que cada tipo **não pode** conter está na regra dele, em
+`.claude/rules/` — use-a como sua lista de caça, em vez de julgar de memória.
 
-Verifique também: variável de ambiente lida fora de `config/`; entidade crua
-devolvida sem passar pela view (rota de vazamento de campo sensível);
-componente ou página em `apps/web` fazendo chamada HTTP fora de `services/`;
-tipo de contrato duplicado em vez de importado de `packages/shared`.
+Os vazamentos mais comuns, que valem uma busca dirigida no diff:
+
+- variável de ambiente lida fora de `config/`
+- entidade crua devolvida sem passar pela view — é a rota de vazamento de
+  campo sensível
+- componente ou page em `apps/web` fazendo chamada HTTP fora de `services/`
+- tipo de contrato duplicado em vez de importado de `packages/shared`
+- status HTTP mencionado dentro de model ou service
+- service que só repassa a chamada para o model
 
 ### 4. Complexidade desnecessária
 
@@ -74,8 +73,10 @@ A arquitetura é teto, não piso. Sinalize:
 - abstração para requisito que ainda não existe
 - indireção que dificulta seguir o fluxo de leitura
 - aninhamento profundo onde caberia retorno antecipado
-- comentário explicando o que o código faz — sinal de nome ruim ou de função
-  grande demais; código comentado deixado para trás
+- comentário explicando **o quê** — sinal de nome ruim ou função grande demais;
+  código comentado deixado para trás. Cabeçalho de arquivo dizendo o propósito
+  é permitido e, em alguns tipos, obrigatório: não reporte cabeçalho como
+  violação (ver `.claude/rules/README.md`)
 
 ### 5. Convenções estruturais
 

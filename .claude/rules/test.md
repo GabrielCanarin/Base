@@ -11,17 +11,14 @@
 Descrever, de forma executável, o comportamento esperado. O teste é escrito
 primeiro e é ele que define quando a implementação está pronta.
 
-Estratégia completa em [`../../docs/TESTING.md`](../../docs/TESTING.md). Esta
-regra é o padrão de escrita do arquivo.
+**Divisão de assuntos:** a estratégia — pirâmide, ritual red-green-refactor,
+cobertura mínima, taxonomia de dublês e o que testar em cada camada — vive em
+[`../../docs/TESTING.md`](../../docs/TESTING.md). Esta regra é só o padrão de
+escrita do arquivo.
 
-## O ciclo
-
-1. **🔴 Red** — escreva o teste, rode, **veja falhar**. Confirme que falha por
-   asserção, não por import quebrado ou config errada.
-2. **🟢 Green** — o mínimo de código para passar.
-3. **🔵 Refactor** — limpe com a suíte verde.
-
-Teste que nunca foi visto falhando não prova nada: pode estar testando o vazio.
+A única parte do ritual que se repete aqui, porque é onde mais se erra: **teste
+que nunca foi visto falhando não prova nada**. Rode antes de implementar e
+confirme que a falha é de asserção, não de import quebrado ou config errada.
 
 ## Estrutura
 
@@ -68,11 +65,18 @@ descrevendo comportamento:
   mesmo código que está sendo testado)
 - ❌ Comentários — o nome do teste é a documentação
 
-## Dublês: use o mais simples que resolve
+## Cabeçalho — obrigatório em e2e
 
-**Fake** (implementação simples e real) → **stub** (resposta fixa) → **mock**
-(verifica chamada). Nessa ordem de preferência. Se você precisa mockar metade
-da classe para testá-la, o desenho está pedindo para ser quebrado em duas.
+Teste unit e integration não leva cabeçalho: o nome do arquivo diz o que ele
+testa e o nome de cada teste diz o comportamento. **E2E leva**, porque descreve
+uma jornada e costuma ter pré-condições de ambiente:
+
+```
+/**
+ * End-to-end signup and first purchase journey.
+ * Requires the API and web app running against a seeded test database.
+ */
+```
 
 ## Teste intermitente é bug
 
@@ -88,13 +92,13 @@ nunca `skip` silencioso.
 
 ## Checklist
 
-- [ ] Escrito antes da implementação
-- [ ] Visto falhando, por asserção, pelo motivo certo
+Além do [checklist universal](README.md#checklist-universal):
+
 - [ ] Um comportamento por teste, nome descritivo em inglês
 - [ ] Arrange-act-assert claro, sem lógica dentro do teste
-- [ ] Asserção específica
+- [ ] Asserção específica, não `toBeTruthy`
 - [ ] Caminhos de erro e casos de borda cobertos
 - [ ] Bordas dubladas; nada de rede ou serviço externo real
 - [ ] Determinístico e isolado
 - [ ] No nível certo da pirâmide (o mais baixo que serve)
-- [ ] Sem comentários
+- [ ] Cabeçalho quando for e2e

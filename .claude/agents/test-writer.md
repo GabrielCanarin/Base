@@ -58,36 +58,29 @@ Se `docs/STACK.md` estiver vazio, o projeto não foi instanciado: avise e pare.
 
 ## Como um bom teste se parece
 
-- **Um comportamento por teste.** Quando falha, o nome já diz o que quebrou.
-- **Nome descreve comportamento, em inglês:**
-  ```
-  ✅ rejects payment when order is already cancelled
-  ✅ returns 422 when email is missing
-  ✅ omits password hash from serialized user
-  ❌ test user model
-  ❌ testCase3
-  ```
-- **Estrutura arrange-act-assert** visível, com a asserção clara no fim.
-- **Sem comentários.** O nome do teste e a estrutura explicam. Se precisa de
-  comentário, o nome está ruim.
-- **Determinístico.** Nada de data real, aleatório, ordem de execução ou
-  dependência de outro teste. Injete relógio e geradores.
-- **Asserção específica.** `expect(status).toBe(422)` diz mais que
-  `expect(response).toBeTruthy()`.
-- **Bordas dubladas:** rede, e-mail, relógio, aleatórios, storage, filas.
-  Nunca chame serviço externo de verdade.
-- **Fake antes de mock.** Mock demais testa implementação e engessa a
-  refatoração.
+O padrão de escrita completo está em `.claude/rules/test.md` — siga-o. Os três
+pontos em que mais se erra, e que você precisa garantir:
+
+- **Nome descreve comportamento, em inglês:** `rejects payment when order is
+  already cancelled`, não `test user model`.
+- **Asserção específica.** `expect(status).toBe(422)` diz o que se espera;
+  `expect(response).toBeTruthy()` não diz nada.
+- **Determinístico.** Nada de data real, aleatório ou dependência de ordem.
+  Injete relógio e geradores.
 
 ## Cobertura obrigatória por camada
 
-| Camada | O que não pode faltar |
+Cada regra de camada traz a seção **Testes obrigatórios** com a lista do que
+não pode faltar naquele tipo. Leia a do tipo que você está testando e cubra
+todos os itens — em especial:
+
+| Camada | O item que costuma faltar |
 | --- | --- |
-| model | invariantes, validação de campos, transições de estado inválidas |
-| view | campos expostos, formatação, **campos sensíveis omitidos** |
-| service | caso de uso, cada caminho de erro, bordas dubladas |
-| controller/route | 200/201, 400/422, 401, 403, 404, 409, efeito colateral |
-| e2e | apenas o fluxo crítico |
+| model | transição de estado inválida |
+| view | **campo sensível que não pode aparecer** |
+| service | falha da integração externa |
+| controller/route | `401`, `403`, `409` e o efeito colateral no banco |
+| page | estado vazio e estado de erro |
 
 ## O que devolver
 
@@ -107,4 +100,4 @@ Se `docs/STACK.md` estiver vazio, o projeto não foi instanciado: avise e pare.
 - ❌ Aceitar red por import quebrado como se fosse red válido
 - ❌ Testar só o caminho feliz
 - ❌ Chamar serviço externo, banco de produção ou rede real
-- ❌ Comentar o teste em vez de nomeá-lo bem
+- ❌ Comentar o teste em vez de nomeá-lo bem (cabeçalho de arquivo só em e2e)

@@ -30,6 +30,20 @@ authenticateMiddleware(request, response, next)
 Middleware que precisa de parâmetro é uma fábrica que devolve o middleware
 (`authorize('admin')`), não um middleware com estado global.
 
+## Cabeçalho — obrigatório
+
+Diga o que o middleware faz, **o que ele anexa ao request** e em que condição
+ele interrompe a cadeia. Quem lê uma rota protegida precisa saber isso sem
+abrir o arquivo inteiro.
+
+```
+/**
+ * Authenticates the request from the Bearer token.
+ * On success attaches request.user; on missing, malformed or expired token
+ * responds 401 and stops the chain.
+ */
+```
+
 ## Pode
 
 - Ler e validar headers, cookies e token
@@ -75,10 +89,11 @@ tratada em resposta. Ele deve:
 
 ## Checklist
 
-- [ ] Teste escrito antes e visto falhando
+Além do [checklist universal](README.md#checklist-universal):
+
+- [ ] Cabeçalho dizendo o que anexa e quando interrompe a cadeia
 - [ ] Uma preocupação só, transversal a várias rotas
 - [ ] Nenhuma regra de entidade específica
 - [ ] Parametrização por fábrica, sem estado global
 - [ ] Erro logado no servidor e sanitizado na resposta
 - [ ] Ordem de registro na cadeia está correta e é intencional
-- [ ] Sem comentários

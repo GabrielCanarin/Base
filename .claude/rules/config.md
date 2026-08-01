@@ -28,6 +28,19 @@ database.config
   constrói e exporta a conexão
 ```
 
+## Cabeçalho — obrigatório
+
+Diga o que aquele arquivo de config resolve e o que acontece quando o ambiente
+está incompleto.
+
+```
+/**
+ * Reads and validates environment variables at startup.
+ * Exports a frozen, typed config object. A missing or malformed variable
+ * aborts the process naming the variable and what was expected.
+ */
+```
+
 ## Falhe rápido
 
 Variável faltando ou inválida derruba a aplicação **na inicialização**, com uma
@@ -72,10 +85,11 @@ some do código sai do `.env.example` no mesmo commit.
 
 ## Checklist
 
-- [ ] Teste escrito antes e visto falhando
+Além do [checklist universal](README.md#checklist-universal):
+
+- [ ] Cabeçalho dizendo o que valida e como falha
 - [ ] Toda variável validada por schema, com falha na inicialização
 - [ ] Nenhum valor sensível com padrão silencioso
 - [ ] Nenhum valor de segredo em log ou em código
 - [ ] `.env.example` atualizado no mesmo commit, só com placeholder
 - [ ] Nenhuma outra camada lê env direto
-- [ ] Sem comentários

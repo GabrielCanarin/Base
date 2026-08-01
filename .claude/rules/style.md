@@ -63,6 +63,9 @@ específico).
 
 ## Checklist
 
+Além do [checklist universal](README.md#checklist-universal) — estilo não tem
+teste próprio; o comportamento visual é verificado no teste do componente:
+
 - [ ] Valores vêm de tokens, não de números e cores soltas
 - [ ] Nome de classe descreve o papel, não a aparência (`.card-header`, não
       `.blue-bold`)
@@ -71,4 +74,3 @@ específico).
 - [ ] Contraste verificado
 - [ ] Responsividade com os breakpoints compartilhados
 - [ ] Estilo de componente vive junto do componente
-- [ ] Sem comentários

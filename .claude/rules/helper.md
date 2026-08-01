@@ -31,6 +31,23 @@ Um arquivo por **assunto** (`date`, `currency`, `string`), não um arquivo
 `utils` com tudo dentro. Funções puras e independentes: mesma entrada, mesma
 saída, sempre.
 
+## Cabeçalho — obrigatório
+
+Helper é o tipo em que o cabeçalho mais rende: o nome do arquivo dá o assunto,
+nunca o contrato. `cnpj.helper` não diz se valida dígito verificador, o que
+aceita de entrada nem o que faz quando a entrada é inválida.
+
+```
+/**
+ * Formats and validates Brazilian company tax IDs (CNPJ).
+ * mask("11222333000181") -> "11.222.333/0001-81"
+ * Input accepts digits only; invalid check digits throw InvalidCnpjError.
+ */
+```
+
+Propósito em uma frase, exemplo de entrada e saída, e o comportamento em caso
+de erro. Nada de listar as funções do arquivo — a lista desatualiza.
+
 ## Pode
 
 - Ser função pura, sem estado e sem efeito colateral
@@ -51,12 +68,13 @@ saída, sempre.
 
 ## Checklist
 
-- [ ] Teste escrito antes e visto falhando
-- [ ] Passou pelas quatro perguntas acima
+Além do [checklist universal](README.md#checklist-universal):
+
+- [ ] Passou pelas quatro perguntas acima — o helper se justifica
+- [ ] Cabeçalho com propósito, exemplo e comportamento em erro
 - [ ] Função pura, determinística, sem estado
 - [ ] Nome do arquivo diz o assunto; nome da função diz a ação
 - [ ] Zero conhecimento do domínio
 - [ ] Zero acesso a banco, rede ou env
 - [ ] Tempo e aleatoriedade recebidos por parâmetro
 - [ ] Casos de borda testados: vazio, nulo, negativo, limite
-- [ ] Sem comentários

@@ -24,8 +24,19 @@ seed-database
   4. sai com código 0 em sucesso, diferente de 0 em falha
 ```
 
-Primeira linha do arquivo: uma frase dizendo o que o script faz — é a única
-exceção à regra de não escrever comentários, porque é a documentação de uso.
+## Cabeçalho — obrigatório
+
+Script é executado por gente, muitas vezes por quem nunca abriu o arquivo. O
+cabeçalho é a documentação de uso: o que faz, como se chama, e o aviso quando
+for destrutivo.
+
+```
+/**
+ * Seeds the development database with sample users and orders.
+ * Usage: <runner> scripts/seed-database --count=50
+ * Idempotent: running twice does not duplicate records. Refuses production.
+ */
+```
 
 ## Pode
 
@@ -63,8 +74,11 @@ popula dado de exemplo — ver [migration.md](migration.md).
 
 ## Checklist
 
+Além do [checklist universal](README.md#checklist-universal) — script não tem
+teste unitário próprio; a lógica que merece teste vive no service que ele chama:
+
 - [ ] Nome no formato `verbo-substantivo`, em inglês
-- [ ] Primeira linha diz o que o script faz
+- [ ] Cabeçalho com propósito, forma de uso e avisos
 - [ ] Zero regra de negócio duplicada — chama service
 - [ ] Zero segredo em texto plano
 - [ ] Recusa produção quando for destrutivo, e pede confirmação

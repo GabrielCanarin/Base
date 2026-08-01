@@ -75,11 +75,11 @@ Nunca chame a API real num teste de page.
 
 ## Checklist
 
-- [ ] Teste escrito antes e visto falhando
+Além do [checklist universal](README.md#checklist-universal):
+
 - [ ] Nenhuma chamada HTTP direta — tudo via serviço
 - [ ] Os quatro estados implementados e testados
 - [ ] Zero regra de negócio do domínio
 - [ ] Markup detalhado extraído para componentes
 - [ ] Tipos vindos de `packages/shared`
 - [ ] Navegação e parâmetros de rota tratados
-- [ ] Sem comentários

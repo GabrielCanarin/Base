@@ -77,11 +77,11 @@ A page decide o que mostrar; o serviço só classifica.
 
 ## Checklist
 
-- [ ] Teste escrito antes e visto falhando
+Além do [checklist universal](README.md#checklist-universal):
+
 - [ ] Único ponto de rede — nenhum componente ou page faz HTTP direto
 - [ ] URL base vinda de configuração, nunca fixa no código
 - [ ] Tipos de `packages/shared`, não redeclarados
 - [ ] Todos os status de erro mapeados e testados
 - [ ] Nenhuma responsabilidade de UI
 - [ ] Nenhum dado sensível em log
-- [ ] Sem comentários

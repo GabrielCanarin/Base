@@ -70,11 +70,11 @@ Lance erro de **domínio**, não erro de HTTP. `OrderAlreadyCancelledError`, nun
 
 ## Checklist
 
-- [ ] Teste escrito antes e visto falhando por asserção
+Além do [checklist universal](README.md#checklist-universal):
+
 - [ ] Nenhum import de camada externa (controller, rota, view, framework HTTP)
 - [ ] Nenhuma referência a `request`, `response` ou status HTTP
 - [ ] Regras da entidade estão aqui, não vazaram para controller ou service
 - [ ] Erros são de domínio, não de HTTP
 - [ ] Tempo e aleatoriedade injetados, não chamados direto
-- [ ] Sem comentários; nomes de campos e métodos explicam sozinhos
 - [ ] Cobertura ≥ 80%

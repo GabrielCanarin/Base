@@ -67,11 +67,11 @@ está descrito lá. Além disso, garanta:
 
 ## Checklist
 
-- [ ] Teste de integração escrito antes e visto falhando
+Além do [checklist universal](README.md#checklist-universal):
+
 - [ ] Arquivo só mapeia URL → controller
 - [ ] Nenhum `if`, cálculo ou chamada a model/service
 - [ ] Middlewares referenciados, não definidos aqui
 - [ ] Rotas protegidas realmente têm o middleware de autenticação
 - [ ] URL no plural, `kebab-case`, sem verbo, aninhamento ≤ 1 nível
 - [ ] Rota registrada no ponto central de montagem
-- [ ] Sem comentários

@@ -37,6 +37,24 @@ down
   desfaz exatamente o que o up fez, na ordem inversa
 ```
 
+## Cabeçalho — obrigatório
+
+O nome traz o timestamp e a ação; o cabeçalho traz o **motivo** e o que a
+migration exige do resto do sistema. É o comentário mais valioso do
+repositório: migration é lida meses depois, fora de contexto, quando alguém
+investiga por que uma coluna existe.
+
+```
+/**
+ * Adds orders.cancelled_at to support order cancellation (ADR 0006).
+ * Backfills existing cancelled orders from the status column.
+ * Reversible: down drops the column, losing cancellation timestamps.
+ */
+```
+
+Se a migration for irreversível na prática (apaga dado), diga isso aqui, em
+letras claras, além de registrar em ADR.
+
 ## Pode
 
 - Criar, alterar e remover tabela, coluna, índice, constraint e enum
@@ -72,7 +90,12 @@ no ar durante o deploy. Faça expand → contract:
 
 ## Checklist
 
+Além do [checklist universal](README.md#checklist-universal) — exceto o item de
+teste escrito antes, que aqui se lê como "a suíte de integration passa contra o
+banco migrado":
+
 - [ ] Nome com timestamp e descrição no formato `verbo_alvo`
+- [ ] Cabeçalho com o motivo, o backfill e se é reversível
 - [ ] Uma mudança lógica só
 - [ ] `down` implementado e testado de verdade
 - [ ] Nenhum import de código da aplicação
@@ -81,4 +104,3 @@ no ar durante o deploy. Faça expand → contract:
 - [ ] Mudança destrutiva feita em duas etapas
 - [ ] Suíte completa passa contra o banco migrado
 - [ ] Nenhuma migration já aplicada foi editada
-- [ ] Sem comentários

@@ -66,11 +66,11 @@ model para ele aparecer na resposta no dia seguinte. Escreva a lista do que
 
 ## Checklist
 
-- [ ] Teste escrito antes e visto falhando por asserção
+Além do [checklist universal](README.md#checklist-universal):
+
 - [ ] Teste explícito garantindo que campo sensível não é serializado
 - [ ] Lista de campos explícita, sem espalhar a entidade inteira
 - [ ] Nenhuma consulta a banco, model ou service
 - [ ] Nenhuma decisão de negócio ou de permissão
 - [ ] Função pura, sem efeito colateral
 - [ ] Nomes de campos batem com o contrato em `packages/shared`
-- [ ] Sem comentários

@@ -29,6 +29,8 @@ daquele tipo.
 O padrão é `<recurso>.<camada>.<ext>` — o recurso primeiro, para que todos os
 arquivos de uma mesma entidade fiquem agrupados na listagem da pasta.
 
+**Backend** (`apps/api/src/`)
+
 | Camada | Padrão | Exemplo |
 | --- | --- | --- |
 | Model | `<resource>.model.*` | `user.model.ts` / `user_model.py` |
@@ -38,8 +40,26 @@ arquivos de uma mesma entidade fiquem agrupados na listagem da pasta.
 | Service | `<resource>.service.*` | `payment.service.ts` |
 | Middleware | `<name>.middleware.*` | `auth.middleware.ts` |
 | Config | `<name>.config.*` | `database.config.ts` |
+| Migration | `<timestamp>_<verbo>_<alvo>` | `20260801120000_create_users_table` |
+
+**Frontend** (`apps/web/src/`) — componentes e páginas em `PascalCase`, porque
+representam elementos de UI, não recursos do domínio.
+
+| Camada | Padrão | Exemplo |
+| --- | --- | --- |
+| Component | `<Name>.component.*` | `UserCard.component.tsx` |
+| Page | `<Name>.page.*` | `UserList.page.tsx` |
+| Web service | `<resource>.service.*` | `user.service.ts` |
+| Style | `<name>.style.*` | `theme.style.css` |
+
+**Compartilhado e apoio**
+
+| Tipo | Padrão | Exemplo |
+| --- | --- | --- |
+| Contrato | `<resource>.contract.*` | `user.contract.ts` |
+| Helper | `<name>.helper.*` | `cnpj.helper.ts` |
 | Teste | `<arquivo-testado>.test.*` | `user.model.test.ts` |
-| Contrato compartilhado | `<resource>.contract.*` | `user.contract.ts` |
+| Script | `<verbo>-<substantivo>.*` | `seed-database.ts` |
 
 **Recurso sempre no singular** (`user.model.ts`, não `users.model.ts`), mesmo
 quando a rota é plural (`GET /users`). A entidade é uma; a coleção é o plural
@@ -192,25 +212,59 @@ Regras:
 - **Sem código morto.** Não comente código "para depois" — o git guarda.
 - **Sem números mágicos.** Extraia constantes nomeadas.
 
-## Comentários — a regra é não escrever
+## Comentários
 
-Código autoexplicativo é o padrão. **Não escreva comentários.** O nome da
-função, da variável e do teste deve carregar a explicação.
+Três categorias. Duas são permitidas, uma é proibida.
 
-Comentário só se justifica quando registra um **porquê** que o código não pode
-expressar: um workaround para bug de biblioteca de terceiro (com link), uma
-exigência legal, uma decisão contraintuitiva que alguém tentaria "corrigir".
-Nesses casos, prefira o ADR e referencie-o.
+### 1. Cabeçalho de arquivo — permitido, e obrigatório em alguns tipos
+
+Uma a três linhas no topo do arquivo dizendo **o que ele é e para que serve**.
+É a primeira coisa que alguém lê ao abrir um arquivo desconhecido, e é o único
+comentário que sobrevive à refatoração — porque descreve o propósito, não a
+implementação.
+
+```
+/**
+ * Formats and validates Brazilian company tax IDs (CNPJ).
+ * mask("11222333000181") -> "11.222.333/0001-81"
+ * Input accepts digits only; invalid check digits throw InvalidCnpjError.
+ */
+```
+
+**Obrigatório** em: helper, service, middleware, config, migration, script e
+teste e2e. São os arquivos cujo nome raramente conta a história toda —
+`cnpj.helper` diz o assunto, não diz que valida dígito verificador nem o que
+faz com entrada inválida.
+
+**Recomendado** nos demais tipos quando o nome do arquivo não basta. Um
+`user.model` não precisa de cabeçalho; um `reconciliation.service` precisa.
+
+O que o cabeçalho traz: propósito em uma frase; se ajudar, um exemplo de
+entrada e saída; e o comportamento em caso de erro. O que ele **não** traz:
+lista de funções (fica desatualizada), autor, data ou changelog — isso é o git.
+
+### 2. Comentário de porquê — permitido quando o motivo não é dedutível
+
+```
+✅ // Workaround: lib X truncates dates before v2.3 (github.com/x/x/issues/42)
+✅ // Legal: invoices must be kept for 5 years (ADR 0007)
+```
+
+Se a decisão tem peso arquitetural, o lugar dela é um ADR, e o comentário só
+aponta para ele.
+
+### 3. Comentário que repete o código — proibido
 
 ```
 ❌ // incrementa o contador
 ❌ // função que cria um usuário
-❌ // const oldLogic = ... (código comentado — apague, o git guarda)
-✅ // Workaround: lib X trunca datas antes da v2.3 (link do issue)
+❌ // const oldLogic = ...     (código comentado — apague, o git guarda)
 ```
 
-Se um trecho só é compreensível com comentário, o problema é o trecho:
-renomeie, extraia uma função, simplifique.
+Se um trecho só é compreensível com comentário explicando **o quê**, o problema
+é o trecho: renomeie, extraia uma função, simplifique.
+
+Comentários em **inglês**, como todo o resto do código.
 
 ## Simplicidade
 
@@ -226,11 +280,9 @@ renomeie, extraia uma função, simplifique.
 
 ## Variáveis de ambiente
 
-- `UPPER_SNAKE_CASE`, agrupadas por área.
-- Toda variável nova entra no `.env.example` com placeholder e comentário no
-  **mesmo commit** que a introduz.
-- Lidas e validadas em `config/` — nunca espalhadas pelo código.
-- Valor real nunca é commitado. Nunca.
+`UPPER_SNAKE_CASE`, agrupadas por área. Lidas e validadas apenas em `config/`.
+Como escrever, validar e manter o `.env.example` em dia:
+[`../.claude/rules/config.md`](../.claude/rules/config.md).
 
 ## Documentação
 

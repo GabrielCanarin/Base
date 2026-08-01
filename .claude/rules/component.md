@@ -73,11 +73,11 @@ visível e navegação por teclado.
 
 ## Checklist
 
-- [ ] Teste escrito antes e visto falhando
+Além do [checklist universal](README.md#checklist-universal):
+
 - [ ] Zero chamada de rede e zero URL de API
 - [ ] Zero regra de negócio do domínio
 - [ ] Tipos vindos de `packages/shared`, não redeclarados
 - [ ] Props com nomes descritivos e callbacks com prefixo `on`
 - [ ] Estados de carregando, vazio e erro tratados
 - [ ] Acessibilidade verificada
-- [ ] Sem comentários

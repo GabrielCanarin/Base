@@ -79,11 +79,11 @@ prefira adicionar campo opcional a alterar o existente.
 
 ## Checklist
 
-- [ ] Teste escrito antes e visto falhando
+Além do [checklist universal](README.md#checklist-universal):
+
 - [ ] Nenhum import de `apps/*`
 - [ ] Nenhum acesso a banco, rede ou arquivo
 - [ ] Só validação de forma, sem regra que dependa de estado
 - [ ] Tipo e schema derivam da mesma definição
 - [ ] Usado de fato pelos dois lados, sem tipo duplicado em nenhum deles
 - [ ] Mudança incompatível avaliada e, se for o caso, registrada em ADR
-- [ ] Sem comentários

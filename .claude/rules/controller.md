@@ -89,11 +89,11 @@ Não re-teste aqui a regra de negócio já coberta no model.
 
 ## Checklist
 
-- [ ] Teste de integração escrito antes e visto falhando
+Além do [checklist universal](README.md#checklist-universal):
+
 - [ ] Ação com ~30 linhas ou menos
 - [ ] Zero regra de negócio, zero SQL
 - [ ] Entrada validada com o contrato de `packages/shared`
 - [ ] Resposta passa pela view — nunca entidade crua
-- [ ] Todos os status de erro cobertos por teste
+- [ ] Todos os status de erro cobertos por teste de integração
 - [ ] Mensagem de erro sem detalhe interno
-- [ ] Sem comentários
