@@ -144,7 +144,30 @@ Ao final, rode **lint + suíte completa + cobertura** e mostre a saída.
 5. **`infra/ci/README.md`** e **`infra/docker/README.md`** — descreva o que foi
    configurado de fato.
 
-## Passo 6 — Registrar o ADR 0001
+## Passo 6 — Gerar o comando `/test`
+
+Com os comandos reais da stack já conhecidos, crie `.claude/commands/test.md`.
+Ele não existe no template justamente porque não há como escrevê-lo antes de
+saber qual é o runner.
+
+O comando deve, nesta ordem, usando os comandos registrados em `docs/STACK.md`:
+
+1. rodar lint e format check;
+2. rodar a suíte completa;
+3. rodar o relatório de cobertura e conferir os mínimos de `docs/TESTING.md`
+   (80% em `models/` e `services/`);
+4. parar na primeira etapa que falhar, mostrando a **saída real** do erro;
+5. no fim, resumir: etapas que passaram, o que falhou, arquivos abaixo do
+   mínimo de cobertura e testes pulados sem justificativa.
+
+Aceite um argumento opcional de caminho ou padrão, para rodar só um recorte da
+suíte, e documente isso no `argument-hint`. Não invente flags: use as que a
+ferramenta escolhida realmente tem, confirmadas na doc oficial.
+
+Depois de criar, adicione `/test` à lista de comandos do `CLAUDE.md` e do
+`README.md`.
+
+## Passo 7 — Registrar o ADR 0001
 
 Crie `docs/decisions/0001-choose-<stack>-stack.md` a partir de
 `0000-template.md`, com:
@@ -158,7 +181,7 @@ Crie `docs/decisions/0001-choose-<stack>-stack.md` a partir de
 
 Status: `Aceito`. Data: hoje.
 
-## Passo 7 — Commit
+## Passo 8 — Commit
 
 Um commit por etapa lógica, em Conventional Commits, em inglês:
 
@@ -168,9 +191,10 @@ test(api): add failing tests for example MVC layers
 feat(api): implement minimal MVC example passing tests
 docs(stack): record chosen stack, versions and setup guide
 docs(decisions): add ADR 0001 choosing the <stack> stack
+chore(claude): add /test command for the chosen stack
 ```
 
-## Passo 8 — Relatório final
+## Passo 9 — Relatório final
 
 Encerre com:
 

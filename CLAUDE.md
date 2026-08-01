@@ -35,8 +35,8 @@ sua única ação permitida é rodar o fluxo de `/init-project`.
    partes menores. Siga as boas práticas consolidadas (SOLID, DRY sem
    exageros, YAGNI, tratamento explícito de erro) e a convenção idiomática da
    linguagem escolhida.
-6. **Docs em PT-BR, código em inglês.** Commits em inglês, formato
-   Conventional Commits (`feat:`, `fix:`, `test:`, `docs:`, `refactor:`).
+6. **Docs em PT-BR, código em inglês.** Nomes de arquivos, variáveis, funções
+   e mensagens de commit em inglês.
 7. **Documentação viva.** Toda decisão arquitetural relevante vira um ADR em
    `docs/decisions/`. Se o código diverge da doc, atualize a doc no mesmo commit.
 8. **Nunca commite segredos.** Variáveis sensíveis só em `.env` (ignorado);
@@ -97,7 +97,6 @@ As camadas do MVC são a forma concreta desse desenho neste repositório:
 - [ ] Solução simples: sem abstração especulativa, sem código morto
 - [ ] Docs/ADRs atualizados
 - [ ] `.env.example` atualizado se surgiram novas variáveis
-- [ ] Commit em Conventional Commits
 
 ## Instanciação de um novo projeto (/init-project)
 Quando eu disser a linguagem/stack desejada:
@@ -114,5 +113,6 @@ Quando eu disser a linguagem/stack desejada:
 
 ## Comandos disponíveis
 - `/init-project <linguagem>` — instancia a base
+- `/commit <NomeDaBranch>` — branch a partir da main, commit, PR e merge
 - `/review` — checklist de revisão
 - `/update-docs` — sincroniza documentação com o código

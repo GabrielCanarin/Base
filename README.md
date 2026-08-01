@@ -59,8 +59,12 @@ A partir daí, use os comandos do dia a dia:
 
 | Comando | O que faz |
 | --- | --- |
+| `/commit <NomeDaBranch>` | Branch `DDMM-Nome` a partir da main, commit, PR e merge |
 | `/review` | Checklist de revisão (MVC, testes, convenções) |
 | `/update-docs` | Sincroniza a documentação com o código |
+
+O `/init-project` cria também um `/test` no fim da instanciação, quando os
+comandos reais da stack já são conhecidos.
 
 O fluxo TDD de cada feature segue as regras do [`CLAUDE.md`](CLAUDE.md) — não
 precisa de comando próprio: peça a feature normalmente e a IA aplica o ciclo
