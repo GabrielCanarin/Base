@@ -1,0 +1,132 @@
+# ---------- Segredos ----------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# ---------- Sistema operacional ----------
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*~
+.directory
+.Trash-*
+
+# ---------- Editores / IDEs ----------
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.example.json
+.idea/
+*.iml
+*.iws
+*.swp
+*.swo
+*.sublime-workspace
+.fleet/
+.nova/
+.zed/
+
+# ---------- Logs e temporários ----------
+*.log
+logs/
+tmp/
+temp/
+*.pid
+*.seed
+*.pid.lock
+
+# ---------- JavaScript / TypeScript / Node ----------
+node_modules/
+dist/
+build/
+out/
+.next/
+.nuxt/
+.svelte-kit/
+.turbo/
+.parcel-cache/
+.cache/
+coverage/
+.nyc_output/
+*.tsbuildinfo
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/releases
+!.yarn/plugins
+!.yarn/sdks
+!.yarn/versions
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+.venv/
+venv/
+env/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+htmlcov/
+.coverage
+.coverage.*
+*.sqlite3
+
+# ---------- Go ----------
+bin/
+vendor/
+*.exe
+*.exe~
+*.test
+*.out
+
+# ---------- Rust ----------
+target/
+**/*.rs.bk
+
+# ---------- Java / Kotlin / JVM ----------
+*.class
+*.jar
+*.war
+*.ear
+.gradle/
+.mvn/wrapper/maven-wrapper.jar
+
+# ---------- Ruby ----------
+.bundle/
+/vendor/bundle
+/log/*
+/tmp/*
+
+# ---------- PHP ----------
+/vendor/
+composer.phar
+
+# ---------- .NET ----------
+[Bb]in/
+[Oo]bj/
+*.user
+
+# ---------- Infra ----------
+.terraform/
+*.tfstate
+*.tfstate.*
+docker-compose.override.yml
+
+# ---------- Testes E2E ----------
+playwright-report/
+test-results/
+cypress/screenshots/
+cypress/videos/

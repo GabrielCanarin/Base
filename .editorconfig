@@ -1,0 +1,36 @@
+# EditorConfig — https://editorconfig.org
+# Regras base, agnósticas de linguagem. A instanciação pode adicionar seções
+# específicas da linguagem escolhida, mas não deve afrouxar as regras daqui.
+
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 2
+insert_final_newline = true
+trim_trailing_whitespace = true
+max_line_length = 100
+
+[*.md]
+trim_trailing_whitespace = false
+
+[*.{py,rs}]
+indent_size = 4
+
+[*.go]
+indent_style = tab
+indent_size = 4
+
+[*.{java,kt,kts,cs}]
+indent_size = 4
+
+[Makefile]
+indent_style = tab
+
+[*.{yml,yaml,json,jsonc}]
+indent_size = 2
+
+[*.{bat,cmd,ps1}]
+end_of_line = crlf
