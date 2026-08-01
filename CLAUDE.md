@@ -79,20 +79,43 @@ As camadas do MVC são a forma concreta desse desenho neste repositório:
 - Frontend (`apps/web`) só fala com o backend via API, usando os contratos de
   `packages/shared`.
 
+## Regras por tipo de arquivo
+Cada tipo de arquivo tem uma regra própria em `.claude/rules/`, definindo onde
+vive, como se chama, o que deve conter, o que NUNCA pode conter e o checklist
+de pronto. **Leia a regra do tipo antes de criar ou alterar um arquivo daquele
+tipo** — elas são o padrão de escrita deste repositório, não sugestão.
+
+| Tipo | Regra | Tipo | Regra |
+| --- | --- | --- | --- |
+| Model | `.claude/rules/model.md` | Component | `.claude/rules/component.md` |
+| View | `.claude/rules/view.md` | Page | `.claude/rules/page.md` |
+| Service | `.claude/rules/service.md` | Web service | `.claude/rules/web-service.md` |
+| Controller | `.claude/rules/controller.md` | Style | `.claude/rules/style.md` |
+| Route | `.claude/rules/route.md` | Contract | `.claude/rules/contract.md` |
+| Middleware | `.claude/rules/middleware.md` | Helper | `.claude/rules/helper.md` |
+| Config | `.claude/rules/config.md` | Test | `.claude/rules/test.md` |
+| Migration | `.claude/rules/migration.md` | Script | `.claude/rules/script.md` |
+
+Índice e como criar uma regra nova: `.claude/rules/README.md`. Tipo de arquivo
+que aparecer no projeto e não tiver regra precisa de uma antes de virar padrão.
+
 ## Fluxo de trabalho para qualquer feature
 1. Entender o pedido; se ambíguo, perguntar antes de codar.
 2. Se a decisão for arquitetural, criar/atualizar ADR.
-3. Escrever os testes (unit no mínimo; integration se envolve rota/banco).
-4. Rodar os testes e confirmar que falham pelo motivo certo.
-5. Implementar o mínimo para passar.
-6. Refatorar com os testes verdes.
-7. Rodar lint + suíte completa antes de considerar pronto.
-8. Atualizar docs afetadas.
+3. Ler a regra de cada tipo de arquivo que a feature vai tocar.
+4. Escrever os testes (unit no mínimo; integration se envolve rota/banco).
+5. Rodar os testes e confirmar que falham pelo motivo certo.
+6. Implementar o mínimo para passar.
+7. Refatorar com os testes verdes.
+8. Rodar lint + suíte completa antes de considerar pronto.
+9. Conferir o checklist da regra de cada tipo de arquivo tocado.
+10. Atualizar docs afetadas.
 
 ## Definition of Done
 - [ ] Testes escritos antes e todos passando
 - [ ] Lint/format sem erros
 - [ ] Fronteiras MVC respeitadas e dependências apontando para dentro
+- [ ] Checklist da regra de cada tipo de arquivo tocado conferido
 - [ ] Código sem comentários desnecessários, com nomes que dispensam explicação
 - [ ] Solução simples: sem abstração especulativa, sem código morto
 - [ ] Docs/ADRs atualizados

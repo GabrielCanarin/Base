@@ -11,9 +11,11 @@ Você audita mudanças de código contra a arquitetura definida em
 
 ## O que você verifica
 
-Leia `docs/ARCHITECTURE.md` e `CLAUDE.md` antes de começar. Depois rode
-`git diff` (ou analise os arquivos indicados) e verifique, nesta ordem de
-prioridade:
+Leia `docs/ARCHITECTURE.md` e `CLAUDE.md` antes de começar, e a regra de cada
+tipo de arquivo tocado em `.claude/rules/` — cada uma traz a lista do que
+aquele tipo **não pode** conter, que é exatamente o que você está caçando.
+Depois rode `git diff` (ou analise os arquivos indicados) e verifique, nesta
+ordem de prioridade:
 
 ### 1. Direção das dependências — a regra central
 

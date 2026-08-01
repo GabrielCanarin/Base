@@ -70,6 +70,15 @@ Este comando encontra e corrige as divergências.
 - [ ] Nenhuma variável obsoleta
 - [ ] **Nenhum valor real** — só placeholder
 
+### `.claude/rules/`
+- [ ] Existe regra para **todo** tipo de arquivo presente no projeto — tipo
+      novo sem regra (job, worker, resolver, store) precisa de uma
+- [ ] Extensões e sufixos de teste nos cabeçalhos são os reais da stack
+- [ ] Nenhuma regra descreve caminho ou camada que não existe mais
+- [ ] Regra e código não se contradizem — se o código passou a fazer diferente
+      e o novo jeito é melhor, atualize a regra; se não, aponte o código
+- [ ] `README.md` da pasta lista todas as regras existentes
+
 ### READMEs de pasta
 - [ ] Descrevem o que realmente vive ali
 - [ ] Placeholders de instanciação já foram substituídos pelo conteúdo real

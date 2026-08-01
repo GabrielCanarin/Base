@@ -16,6 +16,14 @@
 | Comentários no código | Inglês |
 | Mensagens de erro voltadas ao usuário final | Idioma do produto (i18n) |
 
+## Padrão de escrita por tipo de arquivo
+
+Este documento cobre as convenções gerais. O padrão de escrita **de cada tipo
+de arquivo** — estrutura, o que deve e o que nunca pode conter, testes
+obrigatórios e checklist — vive em [`../.claude/rules/`](../.claude/rules/),
+uma regra por tipo. Leia a regra do tipo antes de criar ou alterar um arquivo
+daquele tipo.
+
 ## Nomenclatura de arquivos por camada
 
 O padrão é `<recurso>.<camada>.<ext>` — o recurso primeiro, para que todos os

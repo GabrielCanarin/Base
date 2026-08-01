@@ -25,10 +25,14 @@ por testes.
 ## Antes de escrever
 
 Leia, nesta ordem:
-1. `docs/TESTING.md` — a estratégia e o ritual red-green-refactor
-2. `docs/CONVENTIONS.md` — nomenclatura de arquivos e de testes
-3. `docs/STACK.md` — framework de testes e sufixo de arquivo da linguagem
-4. Um teste **existente** da mesma camada — siga o mesmo padrão, não invente
+1. `.claude/rules/test.md` — o padrão de escrita do arquivo de teste
+2. A regra do tipo de arquivo que será testado (`.claude/rules/model.md`,
+   `view.md`, `service.md`…) — cada uma lista os **testes obrigatórios**
+   daquela camada
+3. `docs/TESTING.md` — a estratégia e o ritual red-green-refactor
+4. `docs/CONVENTIONS.md` — nomenclatura de arquivos e de testes
+5. `docs/STACK.md` — framework de testes e sufixo de arquivo da linguagem
+6. Um teste **existente** da mesma camada — siga o mesmo padrão, não invente
    um estilo novo
 
 Se `docs/STACK.md` estiver vazio, o projeto não foi instanciado: avise e pare.

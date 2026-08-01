@@ -20,6 +20,10 @@ importa e como corrigir.
 Leia `CLAUDE.md`, `docs/ARCHITECTURE.md`, `docs/TESTING.md` e
 `docs/CONVENTIONS.md`. Rode `git diff` para ver exatamente o que mudou.
 
+Para cada tipo de arquivo tocado no diff, leia a regra correspondente em
+`.claude/rules/` e revise contra o checklist dela — é o padrão de escrita do
+repositório, e boa parte dos itens abaixo é verificada lá com mais detalhe.
+
 Para a análise de fronteiras arquiteturais, invoque o subagente
 `architecture-guard` sobre o diff e incorpore o resultado.
 
@@ -73,6 +77,8 @@ Para a análise de fronteiras arquiteturais, invoque o subagente
 
 ## 4. Convenções
 
+- [ ] Checklist da regra de cada tipo de arquivo tocado (`.claude/rules/`)
+      conferido item a item
 - [ ] Arquivos no padrão `<resource>.<layer>.<ext>`, recurso no singular
 - [ ] Nomes de arquivos, variáveis, funções e commits **em inglês**
 - [ ] Docs e ADRs **em português**

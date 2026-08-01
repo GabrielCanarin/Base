@@ -129,6 +129,10 @@ abstração antecipada.
 
 ## Responsabilidade de cada camada
 
+O resumo abaixo é o **porquê** de cada camada. O **como escrever** o arquivo —
+estrutura, o que nunca pode conter, testes obrigatórios e checklist — está em
+[`../.claude/rules/`](../.claude/rules/), uma regra por tipo de arquivo.
+
 ### `models/`
 Representa uma entidade do domínio: seus dados, suas invariantes e seu acesso
 a persistência. É o único lugar onde uma regra própria da entidade pode viver

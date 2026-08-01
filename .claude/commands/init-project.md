@@ -23,6 +23,9 @@ Não escolha por conta própria.
    trocar de stack, isso é um ADR novo, não um `/init-project`.
 2. Leia `CLAUDE.md`, `docs/ARCHITECTURE.md`, `docs/TESTING.md` e
    `docs/CONVENTIONS.md` para carregar as regras que valem daqui pra frente.
+   Leia também `.claude/rules/README.md` e as regras dos tipos que você vai
+   criar no exemplo mínimo — o código de exemplo precisa ser o modelo de como
+   se escreve neste repositório.
 3. Leia `docs/DESIGN.md`. Se estiver preenchido, use-o para dimensionar as
    escolhas (precisa de banco relacional? fila? autenticação?). Se estiver
    vazio, siga mesmo assim e avise ao final que ele deve ser preenchido.
@@ -139,6 +142,10 @@ Ao final, rode **lint + suíte completa + cobertura** e mostre a saída.
    durante a instalação.
 3. **`docs/CONVENTIONS.md`** — ajuste a seção de nomenclatura se a linguagem
    impõe convenção idiomática diferente (`snake_case`, `*_test.go`).
+   Ajuste também os cabeçalhos de `.claude/rules/*.md`, trocando `.*` pela
+   extensão real e o sufixo de teste pelo idiomático da linguagem. Se a stack
+   introduzir um tipo de arquivo que ainda não tem regra (job, worker,
+   resolver, store), **crie a regra** seguindo o formato da pasta.
 4. **`apps/api/README.md`** e **`apps/web/README.md`** — troque os placeholders
    de extensão pelos arquivos reais.
 5. **`infra/ci/README.md`** e **`infra/docker/README.md`** — descreva o que foi

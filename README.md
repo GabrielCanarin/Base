@@ -74,7 +74,7 @@ red → green → refactor.
 
 ```
 docs/         Documentação viva em PT-BR (arquitetura, testes, convenções, ADRs)
-.claude/      Configuração do Claude Code: comandos e subagentes
+.claude/      Configuração do Claude Code: comandos, subagentes e rules
 apps/api/     Backend MVC (vazio até a instanciação)
 apps/web/     Frontend (vazio até a instanciação)
 packages/     Código compartilhado api ↔ web (contratos, configs)
@@ -86,6 +86,8 @@ scripts/      Scripts utilitários (setup, seed, etc.)
 ## Leia antes de começar
 
 - [`CLAUDE.md`](CLAUDE.md) — as regras que a IA segue neste repositório
+- [`.claude/rules/`](.claude/rules/) — o padrão de escrita de cada tipo de
+  arquivo (model, controller, service, view, page, migration, helper…)
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — o MVC e o fluxo de dados
 - [`docs/TESTING.md`](docs/TESTING.md) — a estratégia test-first
 - [`docs/CONVENTIONS.md`](docs/CONVENTIONS.md) — nomenclatura, branches, commits
