@@ -178,7 +178,8 @@ Encerre com:
 - ✅ a saída da suíte completa e da cobertura;
 - ✅ os arquivos criados por camada;
 - ⚠️ o que ficou pendente (ex.: `docs/DESIGN.md` ainda vazio);
-- 👉 o próximo passo sugerido (`/new-endpoint` ou preencher o design).
+- 👉 o próximo passo sugerido (preencher `docs/DESIGN.md` ou começar a
+  primeira feature pelo ciclo TDD).
 
 ---
 

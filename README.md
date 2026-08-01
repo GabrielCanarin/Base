@@ -59,10 +59,12 @@ A partir daí, use os comandos do dia a dia:
 
 | Comando | O que faz |
 | --- | --- |
-| `/new-feature <descrição>` | Feature completa via TDD |
-| `/new-endpoint <recurso>` | Model + view + controller + rota, test-first |
 | `/review` | Checklist de revisão (MVC, testes, convenções) |
 | `/update-docs` | Sincroniza a documentação com o código |
+
+O fluxo TDD de cada feature segue as regras do [`CLAUDE.md`](CLAUDE.md) — não
+precisa de comando próprio: peça a feature normalmente e a IA aplica o ciclo
+red → green → refactor.
 
 ## Estrutura
 

@@ -49,7 +49,7 @@ Tão importante quanto a lista acima — é o que impede o projeto de inchar.
 ## 5. Funcionalidades
 
 Uma linha por funcionalidade, ordenadas por prioridade. Cada uma vira uma ou
-mais features via `/new-feature`.
+mais features, implementadas pelo ciclo TDD descrito no `CLAUDE.md`.
 
 | # | Funcionalidade | Usuário | Prioridade |
 | --- | --- | --- | --- |

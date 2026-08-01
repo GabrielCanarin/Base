@@ -114,7 +114,5 @@ Quando eu disser a linguagem/stack desejada:
 
 ## Comandos disponíveis
 - `/init-project <linguagem>` — instancia a base
-- `/new-feature <descrição>` — feature completa via TDD
-- `/new-endpoint <recurso>` — model + controller + rota + view, test-first
 - `/review` — checklist de revisão
 - `/update-docs` — sincroniza documentação com o código
