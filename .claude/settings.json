@@ -67,5 +67,8 @@
   },
   "env": {
     "CLAUDE_PROJECT_KIND": "language-agnostic-fullstack-template"
+  },
+  "enabledPlugins": {
+    "superpowers@claude-plugins-official": true
   }
 }

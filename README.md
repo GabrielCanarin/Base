@@ -1,93 +1,92 @@
-# Base — Template Meta para Sistemas Web Fullstack
+# Base — Meta Template for Full-Stack Web Systems
 
-Repositório **base agnóstico de linguagem** para iniciar sistemas web fullstack
-em monorepo. Este repositório **não é um projeto**: é a fundação que será
-instanciada quando você escolher a linguagem/stack do projeto real.
+**English** | [Português](README.pt-BR.md)
 
-## Por que existe
+A **language-agnostic** base repository for starting full-stack web systems in a monorepo. This repository is **not a project**: it is the foundation you instantiate once you pick the language and stack of the real project.
 
-Todo projeto novo repete as mesmas decisões: como organizar as camadas, onde
-vivem os testes, como escrever commits, onde registrar decisões. Este template
-já traz tudo isso resolvido — e deixa em aberto apenas o que realmente muda de
-projeto para projeto: a linguagem e as ferramentas.
+## Why it exists
 
-## Princípios
+Every new project repeats the same decisions: how to organize the layers, where tests live, how to write commits, where to record decisions. This template settles all of that and leaves open only what really changes from project to project: the language and the tools.
 
-1. **Agnóstico de linguagem** — nada aqui assume Node, Python, Go ou qualquer
-   outro runtime. A escolha acontece na instanciação.
-2. **Versões sempre atuais** — a IA pesquisa na web a versão estável mais
-   recente de cada ferramenta antes de instalar e registra em `docs/STACK.md`.
-3. **Arquitetura MVC** no backend, com fronteiras rígidas entre camadas.
-4. **Test-first sempre** — nenhum código de produção sem um teste falhando
-   antes (red → green → refactor).
-5. **Docs em PT-BR, código em inglês** — documentação, ADRs e `CLAUDE.md` em
-   português; arquivos, variáveis, funções e commits em inglês.
+## Principles
 
-## Como usar
+1. **Language-agnostic.** Nothing here assumes Node, Python, Go or any other runtime. The choice happens at instantiation.
+2. **Always-current versions.** The AI looks up the latest stable version of each tool on the web before installing it and records it in `docs/STACK.md`.
+3. **MVC architecture** on the backend, with strict boundaries between layers.
+4. **Test-first, always.** No production code without a failing test first (red, green, refactor).
+5. **Docs in Portuguese, code in English.** Documentation, ADRs and `CLAUDE.md` are written in Brazilian Portuguese. Files, variables, functions and commits are in English.
 
-### 1. Clonar como base do seu projeto
+## How to use it
+
+### 1. Clone it as the base of your project
 
 ```bash
-git clone <url-deste-repo> meu-projeto
-cd meu-projeto
+git clone <this-repo-url> my-project
+cd my-project
 rm -rf .git && git init
 ```
 
-### 2. Instanciar
+### 2. Instantiate
 
-Abra o Claude Code na pasta e rode:
+Open Claude Code in the folder and run:
 
 ```
-/init-project <linguagem>
+/init-project <language>
 ```
 
-Exemplos: `/init-project TypeScript`, `/init-project Python`, `/init-project Go`.
+Examples: `/init-project TypeScript`, `/init-project Python`, `/init-project Go`.
 
-A IA vai:
-1. Pesquisar na web as versões estáveis atuais de runtime, framework MVC,
-   ORM, framework de testes, linter, formatter e gerenciador de monorepo.
-2. **Apresentar a proposta de stack com versões e links e aguardar sua
-   aprovação** — nada é instalado antes disso.
-3. Instalar e configurar lint, testes e scripts.
-4. Criar um exemplo mínimo de cada camada MVC via TDD, provando que o ciclo
-   red-green funciona de ponta a ponta.
-5. Preencher `docs/STACK.md` e `docs/SETUP.md` e registrar a stack no ADR 0001.
+The AI will:
 
-### 3. Trabalhar
+1. Look up the current stable versions of the runtime, MVC framework, ORM, test framework, linter, formatter and monorepo manager.
+2. **Present the proposed stack, with versions and links, and wait for your approval.** Nothing is installed before that.
+3. Install and configure linting, tests and scripts.
+4. Build a minimal example of each MVC layer through TDD, proving the red-green cycle works end to end.
+5. Fill in `docs/STACK.md` and `docs/SETUP.md` and record the stack in ADR 0001.
 
-A partir daí, use os comandos do dia a dia:
+### 3. Work
 
-| Comando | O que faz |
+After that, use the everyday commands:
+
+| Command | What it does |
 | --- | --- |
-| `/commit <NomeDaBranch>` | Branch `DDMM-Nome` a partir da main, commit, PR e merge |
-| `/review` | Checklist de revisão (MVC, testes, convenções) |
-| `/update-docs` | Sincroniza a documentação com o código |
+| `/commit <BranchName>` | Creates a `DDMM-Name` branch from main, commits, opens a PR and merges |
+| `/review` | Review checklist (MVC, tests, conventions) |
+| `/update-docs` | Syncs the documentation with the code |
 
-O `/init-project` cria também um `/test` no fim da instanciação, quando os
-comandos reais da stack já são conhecidos.
+`/init-project` also creates a `/test` command at the end of the instantiation, once the real stack commands are known.
 
-O fluxo TDD de cada feature segue as regras do [`CLAUDE.md`](CLAUDE.md) — não
-precisa de comando próprio: peça a feature normalmente e a IA aplica o ciclo
-red → green → refactor.
+Each feature follows the TDD flow defined in [`CLAUDE.md`](CLAUDE.md). There is no separate command for it: ask for the feature and the AI applies the red, green, refactor cycle.
 
-## Estrutura
+## Superpowers skills
+
+`.claude/settings.json` enables the [Superpowers](https://github.com/obra/superpowers) plugin (MIT License) from the official Claude Code plugin marketplace. It adds skills for planning, TDD, systematic debugging and code review, which fit the test-first flow of this template.
+
+When you open the project in Claude Code and trust the folder, the plugin is enabled from that setting. If it does not show up in `/plugin`, install it by hand:
 
 ```
-docs/         Documentação viva em PT-BR (arquitetura, testes, convenções, ADRs)
-.claude/      Configuração do Claude Code: comandos, subagentes e rules
-apps/api/     Backend MVC (vazio até a instanciação)
-apps/web/     Frontend (vazio até a instanciação)
-packages/     Código compartilhado api ↔ web (contratos, configs)
-tests/e2e/    Testes ponta a ponta (unit e integration vivem junto do código)
-infra/        Docker e pipeline de CI
-scripts/      Scripts utilitários (setup, seed, etc.)
+/plugin install superpowers@claude-plugins-official
 ```
 
-## Leia antes de começar
+The rules in [`CLAUDE.md`](CLAUDE.md) still take precedence over any skill. If a skill suggests something that conflicts with them, `CLAUDE.md` wins.
 
-- [`CLAUDE.md`](CLAUDE.md) — as regras que a IA segue neste repositório
-- [`.claude/rules/`](.claude/rules/) — o padrão de escrita de cada tipo de
-  arquivo (model, controller, service, view, page, migration, helper…)
-- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — o MVC e o fluxo de dados
-- [`docs/TESTING.md`](docs/TESTING.md) — a estratégia test-first
-- [`docs/CONVENTIONS.md`](docs/CONVENTIONS.md) — nomenclatura, branches, commits
+## Structure
+
+```
+docs/         Living documentation in Portuguese (architecture, testing, conventions, ADRs)
+.claude/      Claude Code setup: commands, subagents and rules
+apps/api/     MVC backend (empty until instantiation)
+apps/web/     Frontend (empty until instantiation)
+packages/     Code shared between api and web (contracts, configs)
+tests/e2e/    End-to-end tests (unit and integration tests live next to the code)
+infra/        Docker and CI pipeline
+scripts/      Utility scripts (setup, seed, etc.)
+```
+
+## Read before you start
+
+- [`CLAUDE.md`](CLAUDE.md): the rules the AI follows in this repository
+- [`.claude/rules/`](.claude/rules/): the writing standard for each file type (model, controller, service, view, page, migration, helper and more)
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): the MVC design and the data flow
+- [`docs/TESTING.md`](docs/TESTING.md): the test-first strategy
+- [`docs/CONVENTIONS.md`](docs/CONVENTIONS.md): naming, branches and commits
