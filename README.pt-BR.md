@@ -113,3 +113,7 @@ scripts/      Scripts utilitários (setup, seed, etc.)
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — o MVC e o fluxo de dados
 - [`docs/TESTING.md`](docs/TESTING.md) — a estratégia test-first
 - [`docs/CONVENTIONS.md`](docs/CONVENTIONS.md) — nomenclatura, branches, commits
+
+## Licença
+
+[MIT](LICENSE) © 2026 Gabriel Canarin Salazar.

@@ -90,3 +90,7 @@ scripts/      Utility scripts (setup, seed, etc.)
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): the MVC design and the data flow
 - [`docs/TESTING.md`](docs/TESTING.md): the test-first strategy
 - [`docs/CONVENTIONS.md`](docs/CONVENTIONS.md): naming, branches and commits
+
+## License
+
+[MIT](LICENSE) © 2026 Gabriel Canarin Salazar.
